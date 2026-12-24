@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+homepage-preview.html
+design-preview.html
+symposium-preview.html

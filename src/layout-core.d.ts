@@ -1,0 +1,10 @@
+import type {ThemeId,Project} from './model';
+export type Layout={schema:1;id:string;name:string;author:string;profile:string;description:string;base:ThemeId;palette:string;width:string;density:string;font:NonNullable<Project['typeface']>;license:string};
+export const bases:ThemeId[], palettes:string[], widths:string[], densities:string[], fonts:Layout['font'][], licenses:string[];
+export function validLayout(x:unknown):x is Layout;
+export function newLayout():Layout;
+export function layoutClasses(x?:Layout):string;
+export function readLayouts():Layout[];
+export function saveLayouts(x:Layout[]):boolean;
+export function mergeLayout(list:Layout[],x:Layout):Layout[];
+export function downloadLayout(x:Layout):void;

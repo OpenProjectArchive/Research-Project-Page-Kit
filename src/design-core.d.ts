@@ -1,0 +1,17 @@
+import type {ThemeId,Project,Block} from './model';
+import type {Layout} from './layout-core.js';
+export type DesignPreset={accent?:'theme'|'slate'|'blue'|'plum'|'forest'|'clay'|'black';background?:'theme'|'white'|'ivory'|'mist'|'dark';alignment?:'theme'|'left'|'center';width?:'theme'|'narrow'|'standard'|'wide';spacing?:'theme'|'compact'|'balanced'|'airy';corners?:'theme'|'square'|'soft'|'round';bodySize?:'theme'|'small'|'medium'|'large';navigation?:'theme'|'show'|'hide';toc?:'theme'|'show'|'hide';buttons?:'theme'|'solid'|'outline'|'pill'|'text';divider?:'theme'|'line'|'none';sectionAlign?:'theme'|'left'|'center'};
+export type RangeKey='contentWidth'|'sectionGap'|'titleSize'|'bodyFontSize'|'radius'|'pagePadding'|'heroPadding'|'mediaWidth';
+export type ColorKey='customAccent'|'customBackground'|'customText'|'customMuted';
+export type Design=DesignPreset & Partial<Record<RangeKey,number>> & Partial<Record<ColorKey,string>>;
+export const designOptions: Record<keyof DesignPreset,string[]>;
+export const designRanges:Record<RangeKey,[number,number,number]>;
+export const designColors:ColorKey[];
+export function designVars(x?:Design):Record<string,string>;
+export function templateProject(theme:ThemeId,layout:Layout|undefined,demo:Project):Project;
+export const placeholderFields:Record<string,string>,placeholderBlock:Record<string,string>;
+export function validDesign(x:unknown):x is Design;
+export function designClasses(x?:Design):string;
+export function blankProject(theme:ThemeId,layout?:Layout):Project;
+export function blockHasContent(b:Block):boolean;
+export function projectHasContent(p:Project):boolean;
