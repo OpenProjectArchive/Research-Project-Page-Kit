@@ -18,18 +18,18 @@ async function route(req,res){
   if(req.method==='GET'&&url.pathname==='/api/config')return json(res,200,{githubDevice:!!clientId,ai:!!(aiKey&&aiModel)});
   if(req.method==='GET'&&url.pathname==='/api/arxiv'){
    const id=url.searchParams.get('id')||'';if(!arxivId(id))return json(res,400,{error:'Invalid arXiv identifier'});
-   const r=await upstream('https://export.arxiv.org/api/query?'+new URLSearchParams({id_list:id,max_results:'1'}),{headers:{'User-Agent':'ResearchProjectPageStudio'}});
+   const r=await upstream('https://export.arxiv.org/api/query?'+new URLSearchParams({id_list:id,max_results:'1'}),{headers:{'User-Agent':'ResearchProjectPageKit'}});
    const xml=await r.text();res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'});return res.end(xml)
   }
   if(req.method==='GET'&&url.pathname==='/api/arxiv-pdf'){
    const id=url.searchParams.get('id')||'';if(!arxivId(id))return json(res,400,{error:'Invalid arXiv identifier'});
-   const r=await upstream('https://arxiv.org/pdf/'+id,{headers:{'User-Agent':'ResearchProjectPageStudio'}});if(Number(r.headers.get('content-length'))>MAX_PDF||!r.body)return json(res,413,{error:'PDF exceeds 20 MB'});
+   const r=await upstream('https://arxiv.org/pdf/'+id,{headers:{'User-Agent':'ResearchProjectPageKit'}});if(Number(r.headers.get('content-length'))>MAX_PDF||!r.body)return json(res,413,{error:'PDF exceeds 20 MB'});
    const reader=r.body.getReader(),chunks=[];let n=0;try{for(;;){const {value,done}=await reader.read();if(done)break;n+=value.length;if(n>MAX_PDF){await reader.cancel();return json(res,413,{error:'PDF exceeds 20 MB'})}chunks.push(Buffer.from(value))}}finally{reader.releaseLock()}
    const data=Buffer.concat(chunks);if(data.subarray(0,5).toString()!=='%PDF-')return json(res,502,{error:'Source did not return a PDF'});res.writeHead(200,{'Content-Type':'application/pdf','Content-Length':data.length,'X-Content-Type-Options':'nosniff'});return res.end(data)
   }
   if(req.method==='GET'&&url.pathname==='/api/doi'){
    const id=url.searchParams.get('id')||'';if(!/^10\.\d{4,9}\/\S{1,200}$/i.test(id))return json(res,400,{error:'Invalid DOI'});
-   const r=await upstream('https://api.crossref.org/works/'+encodeURIComponent(id),{headers:{'User-Agent':'ResearchProjectPageStudio'}});return json(res,200,(await r.json()).message)
+   const r=await upstream('https://api.crossref.org/works/'+encodeURIComponent(id),{headers:{'User-Agent':'ResearchProjectPageKit'}});return json(res,200,(await r.json()).message)
   }
   if(req.method==='POST'&&url.pathname==='/api/organize'){
    if(!aiKey||!aiModel)return json(res,503,{error:'AI organization is not configured'});
@@ -74,4 +74,4 @@ async function route(req,res){
  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.svg':'image/svg+xml','.mjs':'text/javascript','.wasm':'application/wasm'};
  try{if(!(await stat(path)).isFile())throw Error();const data=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data)}catch{json(res,404,{error:'Build the frontend first: npm run build'})}
 }
-createServer((req,res)=>{route(req,res).catch(e=>{if(!res.headersSent)json(res,502,{error:e.message||'Request failed'});else res.end()})}).listen(port,process.env.HOST||'127.0.0.1',()=>console.log('Research Project Page Studio server on port '+port));
+createServer((req,res)=>{route(req,res).catch(e=>{if(!res.headersSent)json(res,502,{error:e.message||'Request failed'});else res.end()})}).listen(port,process.env.HOST||'127.0.0.1',()=>console.log('Research Project Page Kit server on port '+port));

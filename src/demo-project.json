@@ -138,7 +138,7 @@
       "type": "citation",
       "title": "Cite this work",
       "visible": true,
-      "text": "@misc{example2026shared,\n  title = {Learning shared representations from incomplete multimodal observations},\n  author = {Example Research Group},\n  year = {2026},\n  note = {Fictional example for Research Project Page Studio}\n}",
+      "text": "@misc{example2026shared,\n  title = {Learning shared representations from incomplete multimodal observations},\n  author = {Example Research Group},\n  year = {2026},\n  note = {Fictional example for Research Project Page Kit}\n}",
       "data": "Example Research Group. (2026). Learning shared representations from incomplete multimodal observations [Fictional template example].",
       "caption": "Replace this example with your actual paper citation, DOI, and venue before publishing."
     }

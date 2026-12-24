@@ -1,6 +1,15 @@
-# Research Project Page Studio
+# Research Project Page Kit
 
 Create, customize, and publish academic research project pages — without building a website from scratch.
+
+## Quick start
+
+1. Open `docs/index.html` in a browser (no installation required).
+2. Pick an academic template.
+3. Add your paper information, figures, results, and citation; customize the design in the editor.
+4. Export the finished page as HTML and upload it to your preferred static host. Save your editable draft as JSON.
+
+For PDF/arXiv/DOI import, optional AI organization, and integrated GitHub publishing, run the full application locally as described below.
 
 ## Features
 
@@ -14,7 +23,7 @@ Create, customize, and publish academic research project pages — without build
 
 Template previews use fictional example content as visual guidance. Sample content is not included in exported research pages.
 
-## Try the browser-only studio
+## Browser-only editor
 
 Open `docs/index.html` in a browser. No installation is required for the standalone template gallery, visual editor, design controls, project JSON and HTML export. The standalone experience does not require an account.
 
@@ -97,6 +106,10 @@ Create or import declarative layout JSON including author name, profile and lice
 Paper section extraction, arXiv/DOI identifier handling, evidence mapping and mocked GitHub REST deployment were tested with Node. Server and standalone preview scripts were syntax checked. Package dependency installation could not be completed in the offline environment; React compilation, PDF rendering, real external API calls, GitHub authorization and live deployment remain unverified. Test those flows with a public example manuscript and test GitHub account before releasing the service.
 
 The default backend is local-only. Before a public hosted release, add per-user authentication, request/rate limits, secret management, monitoring and deployment infrastructure; the optional AI endpoint uses a server key and is not safe to expose anonymously to the internet. Existing example content is fictional/synthetic. No existing proprietary page interface or user paper is reproduced.
+
+## License
+
+The repository is licensed under Apache-2.0. Bundled fonts retain their own license notices.
 
 ## Contributing
 

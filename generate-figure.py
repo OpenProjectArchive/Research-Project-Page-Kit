@@ -62,7 +62,7 @@ for b in data['blocks']:
         b['text']='Multimodal learning typically assumes that complementary observations are available at inference time. In many settings, however, measurements are incomplete or corrupted. This illustrative study asks whether a shared latent space can preserve useful structure when part of the input is missing. We combine modality-specific tokenization with a common encoder, paired representation alignment, and masked feature prediction. We illustrate a controlled comparison under complete observations, missing features, and distribution shift. The accompanying synthetic experiment is designed to demonstrate how robustness, component contributions, and failure conditions can be communicated on a research project page. No empirical claim is made; all results are generated for this template.'
     elif b['id']=='motivation': b['title']='Learning under missing observations'
     elif b['id']=='citation':
-        b['text']='@misc{example2026shared,\n  title = {Learning shared representations from incomplete multimodal observations},\n  author = {Example Research Group},\n  year = {2026},\n  note = {Fictional example for Research Project Page Studio}\n}'
+        b['text']='@misc{example2026shared,\n  title = {Learning shared representations from incomplete multimodal observations},\n  author = {Example Research Group},\n  year = {2026},\n  note = {Fictional example for Research Project Page Kit}\n}'
         b['data']='Example Research Group. (2026). Learning shared representations from incomplete multimodal observations [Fictional template example].'
 (root/'src'/'demo-project.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 print(dest.name, dest.stat().st_size, 'bytes')
